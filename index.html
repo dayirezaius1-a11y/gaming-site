@@ -1,0 +1,1219 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GREEN BAX × PHANTOM</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Space+Mono&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #020303;
+            color: #fff;
+            font-family: 'Orbitron', sans-serif;
+            min-height: 100vh;
+            overflow: hidden;
+            cursor: none;
+        }
+
+
+
+        .background {
+            position: fixed;
+            inset: 0;
+            z-index: -5;
+
+            background:
+                radial-gradient(
+                    circle at 50% 45%,
+                    rgba(0, 255, 136, .10),
+                    transparent 32%
+                ),
+                radial-gradient(
+                    circle at 10% 20%,
+                    rgba(0, 120, 255, .08),
+                    transparent 28%
+                ),
+                radial-gradient(
+                    circle at 90% 80%,
+                    rgba(168, 85, 247, .10),
+                    transparent 28%
+                ),
+                #020303;
+        }
+
+        .grid {
+            position: fixed;
+            inset: 0;
+            z-index: -3;
+
+            background-image:
+                linear-gradient(
+                    rgba(0, 255, 136, .035) 1px,
+                    transparent 1px
+                ),
+                linear-gradient(
+                    90deg,
+                    rgba(0, 255, 136, .035) 1px,
+                    transparent 1px
+                );
+
+            background-size: 60px 60px;
+
+            mask-image: linear-gradient(
+                to bottom,
+                black,
+                transparent
+            );
+
+            animation: gridMove 15s linear infinite;
+        }
+
+        @keyframes gridMove {
+            from {
+                transform: translateY(0);
+            }
+
+            to {
+                transform: translateY(60px);
+            }
+        }
+
+        #particles {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+        }
+
+
+        .scanline {
+            position: fixed;
+            top: -150px;
+            left: 0;
+
+            width: 100%;
+            height: 150px;
+
+            background: linear-gradient(
+                transparent,
+                rgba(0, 255, 136, .035),
+                transparent
+            );
+
+            pointer-events: none;
+
+            z-index: 20;
+
+            animation: scan 7s linear infinite;
+        }
+
+        @keyframes scan {
+            to {
+                top: 110%;
+            }
+        }
+
+
+
+        #loader {
+            position: fixed;
+            inset: 0;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background: #010201;
+
+            z-index: 99999;
+
+            transition:
+                opacity 1s ease,
+                visibility 1s ease;
+        }
+
+        #loader.hide {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-content {
+            width: min(90%, 450px);
+            text-align: center;
+        }
+
+        .loader-title {
+            font-size: clamp(25px, 6vw, 55px);
+            font-weight: 900;
+
+            letter-spacing: 8px;
+
+            color: #00ff88;
+
+            text-shadow:
+                0 0 10px #00ff88,
+                0 0 30px #00ff88,
+                0 0 70px rgba(0, 255, 136, .5);
+
+            animation: loaderPulse 1s infinite alternate;
+        }
+
+        .loader-subtitle {
+            margin-top: 18px;
+
+            color: #555;
+
+            font-family: 'Space Mono', monospace;
+
+            font-size: 10px;
+
+            letter-spacing: 4px;
+        }
+
+        .loader-bar {
+            width: 100%;
+            height: 2px;
+
+            margin-top: 35px;
+
+            background: #111;
+
+            overflow: hidden;
+        }
+
+        .loader-progress {
+            width: 0;
+            height: 100%;
+
+            background: #00ff88;
+
+            box-shadow:
+                0 0 10px #00ff88,
+                0 0 30px #00ff88;
+
+            animation: loading 2.4s forwards;
+        }
+
+        @keyframes loading {
+            0% {
+                width: 0;
+            }
+
+            30% {
+                width: 35%;
+            }
+
+            70% {
+                width: 72%;
+            }
+
+            100% {
+                width: 100%;
+            }
+        }
+
+        @keyframes loaderPulse {
+            from {
+                opacity: .5;
+                transform: scale(.98);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1.02);
+            }
+        }
+
+
+        .cursor {
+            position: fixed;
+
+            width: 13px;
+            height: 13px;
+
+            border: 1px solid #00ff88;
+
+            border-radius: 50%;
+
+            pointer-events: none;
+
+            transform: translate(-50%, -50%);
+
+            z-index: 9999;
+
+            box-shadow:
+                0 0 10px #00ff88,
+                0 0 25px rgba(0, 255, 136, .8);
+
+            transition:
+                width .2s,
+                height .2s;
+        }
+
+        .cursor::after {
+            content: '';
+
+            position: absolute;
+
+            width: 3px;
+            height: 3px;
+
+            background: #00ff88;
+
+            border-radius: 50%;
+
+            left: 50%;
+            top: 50%;
+
+            transform: translate(-50%, -50%);
+
+            box-shadow: 0 0 10px #00ff88;
+        }
+
+        .cursor-glow {
+            position: fixed;
+
+            width: 280px;
+            height: 280px;
+
+            border-radius: 50%;
+
+            pointer-events: none;
+
+            transform: translate(-50%, -50%);
+
+            background: radial-gradient(
+                circle,
+                rgba(0, 255, 136, .07),
+                transparent 70%
+            );
+
+            z-index: -1;
+        }
+
+
+
+        .page {
+            width: 100%;
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 30px;
+        }
+
+        .content {
+            width: min(1100px, 100%);
+
+            text-align: center;
+
+            animation: pageEnter 1.8s ease forwards;
+        }
+
+        @keyframes pageEnter {
+            from {
+                opacity: 0;
+                transform:
+                    translateY(50px)
+                    scale(.94);
+
+                filter: blur(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform:
+                    translateY(0)
+                    scale(1);
+
+                filter: blur(0);
+            }
+        }
+
+
+
+        .status {
+            display: inline-flex;
+
+            align-items: center;
+            gap: 12px;
+
+            padding: 11px 22px;
+
+            border:
+                1px solid
+                rgba(0, 255, 136, .22);
+
+            background:
+                rgba(0, 255, 136, .035);
+
+            border-radius: 100px;
+
+            color: #00ff88;
+
+            font-size: 10px;
+
+            letter-spacing: 4px;
+
+            box-shadow:
+                inset 0 0 20px
+                rgba(0, 255, 136, .02),
+
+                0 0 30px
+                rgba(0, 255, 136, .04);
+
+            margin-bottom: 42px;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+
+            background: #00ff88;
+
+            border-radius: 50%;
+
+            box-shadow:
+                0 0 8px #00ff88,
+                0 0 20px #00ff88;
+
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: .25;
+            }
+        }
+
+
+
+        .title {
+            position: relative;
+
+            font-size:
+                clamp(
+                    45px,
+                    10vw,
+                    145px
+                );
+
+            font-weight: 900;
+
+            line-height: .86;
+
+            letter-spacing:
+                clamp(
+                    3px,
+                    1vw,
+                    15px
+                );
+
+            user-select: none;
+        }
+
+        .green {
+            display: block;
+
+            color: #00ff88;
+
+            text-shadow:
+                0 0 8px rgba(0, 255, 136, .9),
+                0 0 25px rgba(0, 255, 136, .65),
+                0 0 60px rgba(0, 255, 136, .3);
+
+            animation:
+                greenGlow 4s infinite,
+                glitch 6s infinite;
+        }
+
+        .phantom {
+            display: block;
+
+            margin-top: 18px;
+
+            color: transparent;
+
+            -webkit-text-stroke:
+                1px
+                rgba(255,255,255,.55);
+
+            text-shadow:
+                0 0 25px
+                rgba(168,85,247,.25);
+
+            opacity: .8;
+        }
+
+        @keyframes greenGlow {
+            0%, 100% {
+                filter: brightness(1);
+            }
+
+            50% {
+                filter: brightness(1.35);
+            }
+        }
+
+        @keyframes glitch {
+            0%, 90%, 100% {
+                transform: translate(0);
+            }
+
+            91% {
+                transform: translate(-3px, 1px);
+            }
+
+            92% {
+                transform: translate(3px, -1px);
+            }
+
+            93% {
+                transform: translate(0);
+            }
+        }
+
+
+        .divider {
+            position: relative;
+
+            width: min(650px, 80%);
+
+            height: 1px;
+
+            margin: 48px auto;
+        }
+
+        .divider::before {
+            content: '';
+
+            position: absolute;
+
+            inset: 0;
+
+            background: linear-gradient(
+                90deg,
+                transparent,
+                #00ff88,
+                transparent
+            );
+
+            box-shadow:
+                0 0 15px
+                rgba(0,255,136,.6);
+        }
+
+        .divider::after {
+            content: '◆';
+
+            position: absolute;
+
+            left: 50%;
+            top: 50%;
+
+            transform:
+                translate(-50%, -50%);
+
+            padding: 0 15px;
+
+            background: #020303;
+
+            color: #00ff88;
+
+            font-size: 11px;
+
+            text-shadow:
+                0 0 10px #00ff88;
+        }
+
+
+
+        .label {
+            color: #555;
+
+            font-family:
+                'Space Mono',
+                monospace;
+
+            font-size: 10px;
+
+            letter-spacing: 7px;
+
+            margin-bottom: 25px;
+        }
+
+
+
+        .creators {
+            display: flex;
+
+            justify-content: center;
+            align-items: stretch;
+
+            gap: 20px;
+
+            flex-wrap: wrap;
+        }
+
+        .card {
+            position: relative;
+
+            width: 280px;
+
+            padding: 28px;
+
+            overflow: hidden;
+
+            border:
+                1px solid
+                rgba(255,255,255,.08);
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(255,255,255,.055),
+                    rgba(255,255,255,.008)
+                );
+
+            backdrop-filter: blur(18px);
+
+            transition:
+                .45s ease;
+
+            box-shadow:
+                inset 0 0 30px
+                rgba(255,255,255,.015);
+        }
+
+        .card::before {
+            content: '';
+
+            position: absolute;
+
+            top: 0;
+            left: -120%;
+
+            width: 80%;
+            height: 100%;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    transparent,
+                    rgba(255,255,255,.08),
+                    transparent
+                );
+
+            transform:
+                skewX(-25deg);
+
+            transition:
+                .8s ease;
+        }
+
+        .card:hover::before {
+            left: 150%;
+        }
+
+        .card:hover {
+            transform:
+                translateY(-10px)
+                scale(1.02);
+
+            border-color:
+                rgba(0,255,136,.45);
+
+            box-shadow:
+                0 25px 70px
+                rgba(0,255,136,.12),
+
+                inset 0 0 35px
+                rgba(0,255,136,.025);
+        }
+
+        .card.phantom-card:hover {
+            border-color:
+                rgba(168,85,247,.5);
+
+            box-shadow:
+                0 25px 70px
+                rgba(168,85,247,.13);
+        }
+
+        .number {
+            font-family:
+                'Space Mono',
+                monospace;
+
+            color: #00ff88;
+
+            font-size: 10px;
+
+            opacity: .65;
+
+            margin-bottom: 15px;
+        }
+
+        .phantom-card .number {
+            color: #a855f7;
+        }
+
+        .name {
+            font-size: 25px;
+
+            font-weight: 900;
+
+            letter-spacing: 3px;
+        }
+
+        .role {
+            margin-top: 12px;
+
+            color: #666;
+
+            font-family:
+                'Space Mono',
+                monospace;
+
+            font-size: 9px;
+
+            letter-spacing: 2px;
+        }
+
+
+
+        .footer {
+            position: fixed;
+
+            left: 50%;
+            bottom: 25px;
+
+            transform:
+                translateX(-50%);
+
+            color: #383838;
+
+            font-family:
+                'Space Mono',
+                monospace;
+
+            font-size: 8px;
+
+            letter-spacing: 3px;
+
+            white-space: nowrap;
+        }
+
+
+
+        @media (max-width: 650px) {
+
+            body {
+                cursor: auto;
+                overflow: auto;
+            }
+
+            .cursor,
+            .cursor-glow {
+                display: none;
+            }
+
+            .page {
+                min-height: 100vh;
+                padding:
+                    80px 20px;
+            }
+
+            .status {
+                margin-bottom: 30px;
+
+                font-size: 8px;
+
+                letter-spacing: 2px;
+            }
+
+            .title {
+                font-size:
+                    clamp(
+                        42px,
+                        14vw,
+                        80px
+                    );
+            }
+
+            .phantom {
+                margin-top: 12px;
+            }
+
+            .divider {
+                margin: 35px auto;
+            }
+
+            .label {
+                letter-spacing: 4px;
+            }
+
+            .card {
+                width: min(100%, 330px);
+            }
+
+            .footer {
+                width: 100%;
+
+                text-align: center;
+
+                font-size: 7px;
+
+                letter-spacing: 1px;
+
+                bottom: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+
+
+    <div id="loader">
+
+        <div class="loader-content">
+
+            <div class="loader-title">
+                GREEN BAX
+            </div>
+
+            <div class="loader-subtitle">
+                INITIALIZING PROJECT
+            </div>
+
+            <div class="loader-bar">
+                <div class="loader-progress"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- BACKGROUND -->
+
+    <div class="background"></div>
+
+    <div class="grid"></div>
+
+    <canvas id="particles"></canvas>
+
+    <div class="scanline"></div>
+
+
+    <!-- CURSOR -->
+
+    <div class="cursor"></div>
+
+    <div class="cursor-glow"></div>
+
+
+
+
+    <main class="page">
+
+        <section class="content">
+
+            <div class="status">
+
+                <span class="status-dot"></span>
+
+                PROJECT ONLINE
+
+            </div>
+
+
+            <h1 class="title">
+
+                <span class="green">
+                    GREEN BAX
+                </span>
+
+                <span class="phantom">
+                    PHANTOM
+                </span>
+
+            </h1>
+
+
+            <div class="divider"></div>
+
+
+            <div class="label">
+                CREATORS
+            </div>
+
+
+            <div class="creators">
+
+                <!-- GREEN BAX -->
+
+                <div class="card">
+
+                    <div class="number">
+                        [ 01 ]
+                    </div>
+
+                    <div class="name">
+                        GREEN BAX
+                    </div>
+
+                    <div class="role">
+                        CREATOR / DEVELOPER
+                    </div>
+
+                </div>
+
+
+                <!-- PHANTOM -->
+
+                <div class="card phantom-card">
+
+                    <div class="number">
+                        [ 02 ]
+                    </div>
+
+                    <div class="name">
+                        PHANTOM
+                    </div>
+
+                    <div class="role">
+                        CREATOR / DEVELOPER
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer class="footer">
+
+        © 2026 — GREEN BAX × PHANTOM
+
+    </footer>
+
+
+
+
+    <script>
+
+
+
+        window.addEventListener(
+            'load',
+            () => {
+
+                setTimeout(() => {
+
+                    document
+                        .getElementById('loader')
+                        .classList
+                        .add('hide');
+
+                }, 2600);
+
+            }
+        );
+
+
+
+
+        const cursor =
+            document.querySelector('.cursor');
+
+        const cursorGlow =
+            document.querySelector('.cursor-glow');
+
+
+        document.addEventListener(
+            'mousemove',
+            (event) => {
+
+                cursor.style.left =
+                    event.clientX + 'px';
+
+                cursor.style.top =
+                    event.clientY + 'px';
+
+
+                cursorGlow.style.left =
+                    event.clientX + 'px';
+
+                cursorGlow.style.top =
+                    event.clientY + 'px';
+
+            }
+        );
+
+
+
+        document
+            .querySelectorAll('.card')
+            .forEach(card => {
+
+                card.addEventListener(
+                    'mouseenter',
+                    () => {
+
+                        cursor.style.width =
+                            '28px';
+
+                        cursor.style.height =
+                            '28px';
+
+                    }
+                );
+
+
+                card.addEventListener(
+                    'mouseleave',
+                    () => {
+
+                        cursor.style.width =
+                            '13px';
+
+                        cursor.style.height =
+                            '13px';
+
+                    }
+                );
+
+            });
+
+
+
+
+        const canvas =
+            document.getElementById(
+                'particles'
+            );
+
+        const ctx =
+            canvas.getContext('2d');
+
+
+        let particles = [];
+
+
+        function resizeCanvas() {
+
+            canvas.width =
+                window.innerWidth;
+
+            canvas.height =
+                window.innerHeight;
+
+        }
+
+
+        resizeCanvas();
+
+
+        window.addEventListener(
+            'resize',
+            resizeCanvas
+        );
+
+
+        const particleCount = 130;
+
+
+        for (
+            let i = 0;
+            i < particleCount;
+            i++
+        ) {
+
+            particles.push({
+
+                x:
+                    Math.random() *
+                    canvas.width,
+
+                y:
+                    Math.random() *
+                    canvas.height,
+
+                size:
+                    Math.random() *
+                    1.8 + .3,
+
+                speedX:
+                    (Math.random() - .5)
+                    * .35,
+
+                speedY:
+                    (Math.random() - .5)
+                    * .35,
+
+                alpha:
+                    Math.random() * .7 + .1
+
+            });
+
+        }
+
+
+        function animateParticles() {
+
+            ctx.clearRect(
+                0,
+                0,
+                canvas.width,
+                canvas.height
+            );
+
+
+            particles.forEach(p => {
+
+                p.x += p.speedX;
+
+                p.y += p.speedY;
+
+
+                if (
+                    p.x < 0 ||
+                    p.x > canvas.width
+                ) {
+
+                    p.speedX *= -1;
+
+                }
+
+
+                if (
+                    p.y < 0 ||
+                    p.y > canvas.height
+                ) {
+
+                    p.speedY *= -1;
+
+                }
+
+
+                ctx.beginPath();
+
+                ctx.arc(
+                    p.x,
+                    p.y,
+                    p.size,
+                    0,
+                    Math.PI * 2
+                );
+
+                ctx.fillStyle =
+                    `rgba(
+                        0,
+                        255,
+                        136,
+                        ${p.alpha}
+                    )`;
+
+                ctx.fill();
+
+            });
+
+
+            requestAnimationFrame(
+                animateParticles
+            );
+
+        }
+
+
+        animateParticles();
+
+
+
+        const titles = [
+
+            'GREEN BAX × PHANTOM',
+
+            'CREATORS',
+
+            'PROJECT ONLINE',
+
+            'GREEN BAX'
+
+        ];
+
+
+        let titleIndex = 0;
+
+
+        setInterval(() => {
+
+            titleIndex++;
+
+            if (
+                titleIndex >=
+                titles.length
+            ) {
+
+                titleIndex = 0;
+
+            }
+
+
+            document.title =
+                titles[titleIndex];
+
+        }, 2500);
+
+
+
+
+        document
+            .querySelectorAll('.card')
+            .forEach(card => {
+
+                card.addEventListener(
+                    'click',
+                    () => {
+
+                        card.style.transform =
+                            'scale(.96)';
+
+                        setTimeout(() => {
+
+                            card.style.transform =
+                                '';
+
+                        }, 150);
+
+                    }
+                );
+
+            });
+
+    </script>
+
+</body>
+</html>
+```
